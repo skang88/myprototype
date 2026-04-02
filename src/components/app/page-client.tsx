@@ -1,7 +1,6 @@
 'use client';
-import { useState, useTransition, useEffect, useRef } from 'react';
+import { useState, useTransition, useEffect, useRef, useActionState } from 'react';
 import Image from 'next/image';
-import { useFormState } from 'react-dom';
 import { useToast } from '@/hooks/use-toast';
 import { identifyIngredientsAction, generateRecipeAction } from '@/app/actions';
 import { Button } from '@/components/ui/button';
@@ -39,8 +38,8 @@ export function PageClient() {
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const [identifyState, identifyFormAction] = useFormState(identifyIngredientsAction, null);
-  const [generateState, generateFormAction] = useFormState(generateRecipeAction, null);
+  const [identifyState, identifyFormAction] = useActionState(identifyIngredientsAction, null);
+  const [generateState, generateFormAction] = useActionState(generateRecipeAction, null);
 
   const [isIdentifyPending, startIdentifyTransition] = useTransition();
   const [isGeneratePending, startGenerateTransition] = useTransition();
@@ -351,3 +350,5 @@ export function PageClient() {
     </div>
   );
 }
+
+    
