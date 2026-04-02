@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "ingredient-placeholder",
+      "description": "A placeholder image showing various fresh ingredients on a wooden board.",
+      "imageUrl": "https://picsum.photos/seed/recipic/800/600",
+      "imageHint": "fresh vegetables"
+    }
+  ]
 }
